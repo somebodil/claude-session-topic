@@ -25,6 +25,8 @@ import tempfile
 import time
 
 src, dest, path = sys.argv[1:4]
+# Settings kept elsewhere behind a link stay there: the file is changed, not the link.
+path = os.path.realpath(path)
 KEY = 'CLAUDE_CODE_PLUGIN_DIRS'
 
 # The settings are read and checked before anything is copied or written.

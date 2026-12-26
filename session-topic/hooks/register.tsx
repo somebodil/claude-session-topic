@@ -197,7 +197,7 @@ const refresh = async ($: EngineInterface, pending?: string) => {
     settled = mine
     const label = tidy(reply.text)
 
-    if (label !== undefined && label !== current) {
+    if (label !== undefined) {
       await update($, topic, () => label)
     }
   } catch {

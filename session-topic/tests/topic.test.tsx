@@ -341,6 +341,28 @@ test('a reply that comes in after a newer one was used is dropped', async ($, on
   expect(await band($, /라벨/)).toBe('새 라벨')
 })
 
+test('the newer of two replies is shown, also when it repeats the label its request was sent with', async ($, on) => {
+  const clock = mock.clock(on)
+  const w = world()
+  stand(on, w)
+  await $.turn.complete({ ...TURN, answer: 'a', turnId: 't1' })
+  await settle(clock)
+
+  const waiting: ((reply: Reply) => void)[] = []
+  w.reply = () => new Promise<Reply>(resolve => waiting.push(resolve))
+  await $.prompt.submit({ text: '다른 말', wait: false, origin: { kind: 'composer' } })
+  await until(clock, () => waiting.length === 1)
+  await $.turn.complete({ ...TURN, answer: 'b', turnId: 't2' })
+  await until(clock, () => waiting.length === 2)
+
+  waiting[0]?.(answered('다른 라벨'))
+  await settle(clock)
+  expect(await band($, /라벨/)).toBe('다른 라벨')
+  waiting[1]?.(answered('Parquet 정리'))
+  await settle(clock)
+  expect(await band($, /Parquet/)).toBe('Parquet 정리')
+})
+
 test('an older reply is still used when the newer request failed', async ($, on) => {
   const clock = mock.clock(on)
   const w = world()

@@ -32,7 +32,7 @@ To remove it, run `claude plugin uninstall session-topic`. Add `--scope project`
 
 ## Requirements
 
-- A Claude Code that supports mods, which are plugins with a hooks module. The mod was made and tested on Claude Code 2.1.329. The API that mods use is early access and can change between releases.
+- A Claude Code that supports mods, which are plugins with a hooks module. The mod was tested on Claude Code 2.1.358. The API that mods use is early access and can change between releases.
 - An account that can call Haiku.
 
 ## Options
